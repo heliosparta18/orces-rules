@@ -1,0 +1,21 @@
+# Local orces structural map
+.orces/
+
+# Temporary reference clones
+.tmp_ref/
+
+# OS metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Local editor / IDE settings
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs & temp artifacts
+*.log
+*.tmp
