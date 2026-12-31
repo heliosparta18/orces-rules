@@ -1,4 +1,4 @@
-# Example 01: Targeted Bugfix (Existing Map)
+# Example 01: Targeted Bugfix (Existing Map, Solo)
 
 Scenario: `.orces/map.md` already exists in the repository. A user reports that expired refresh tokens return HTTP `500` instead of `401`.
 
@@ -10,40 +10,38 @@ Scenario: `.orces/map.md` already exists in the repository. A user reports that 
 
 ## Execution Trace
 
-### Phase 0: Map Check
+### [Lead] Phase 0 & 1B: Map Check, Stale Check & Lookup
 - `.orces/map.md` exists -> skip full indexing.
-
-### Phase 1B: Map Lookup
-- Read `.orces/map.md` (compact, ~30 lines).
+- Ran `git diff --name-only a1b2c3d HEAD` -> clean (no stale entries).
 - From `Modules & Core Files > auth`:
   - `src/auth/service.ts` — login, logout, token refresh logic
   - `src/auth/types.ts` — `SessionPayload`, `AuthUser`, `TokenPair`
   - `tests/auth/service.test.ts` — auth service unit tests
 - Zero repo-wide scans (`find`, `ls -R`, or broad globs are skipped).
 
-### Phase 2: Minimal Plan & Routing
-- **Agent count:** 1 (single-module bugfix; sub-agent forbidden).
+### [Lead] Phase 2: Minimal Plan & Routing
+- **Agent count:** 1 (single-module bugfix; no escalation trigger met).
 - **Plan:**
   1. Locate `refreshSession` in `src/auth/service.ts`.
-  2. Read only that function's line range.
-  3. Handle expired token error by throwing `UnauthorizedError` (401) instead of letting it bubble as unhandled.
-  4. Add one unit test case for expired token refresh in `tests/auth/service.test.ts`.
-  5. Run only `tests/auth/service.test.ts`.
+  2. Handle expired token error by throwing `UnauthorizedError` (401).
+  3. Add one expired-token unit test in `tests/auth/service.test.ts`.
+  4. Self-review diff and run only `tests/auth/service.test.ts`.
 
-### Phase 3: Surgical Edit
+### [Auditor] Phase 3: Root-Cause Check
+- Opened only `refreshSession` (lines 55–78) in `src/auth/service.ts`.
+- Confirmed `TokenExpiredError` falls through uncaught to the generic 500 handler.
+
+### [Implementer] Phase 4: Surgical Edit
 - Patched the catch branch in `src/auth/service.ts` (lines 64–73) to map `TokenExpiredError` to HTTP `401`.
 - Added one test in `tests/auth/service.test.ts`.
 - Left unrelated auth methods, comments, and formatting untouched.
 
-### Phase 4: Incremental Map Sync
-- No files were added, removed, moved, or changed roles/exports.
-- `.orces/map.md` stays untouched.
+### [Reviewer] Phase 5: Self-Review & Incremental Map Sync
+- Diff check: no contract drift, other errors still propagate properly, no out-of-scope edits.
+- No files added/removed/moved and no role/export change -> `.orces/map.md` stays untouched.
 
-### Phase 5: Targeted Verification
-- Ran: `npm test -- tests/auth/service.test.ts` (did not run the full test suite or production build).
-- Result: PASS (6/6 tests).
-
-### Phase 6: Concise Report
+### [QA] Phase 6: Risk-Scaled Verification & Report
+- Ran: `npm test -- tests/auth/service.test.ts` -> PASS (6/6).
 
 ```markdown
 **Changed**

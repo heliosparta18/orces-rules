@@ -1,8 +1,8 @@
 # orces-rules
 
-A token-efficient, map-first coding skill for AI agents. Triggered via **`/orces`**.
+A solo-first, token-efficient engineering skill for AI coding agents. Triggered via **`/orces`**.
 
-`orces` cuts wasted context and I/O—not reasoning quality. It indexes a repository once into a compact local map (`.orces/map.md`), skips repo-wide re-scans on every follow-up task, caps execution at **1 agent** (with at most **1 sub-agent** for large cross-domain work), makes minimal edits, and runs targeted verification.
+`orces` uses **progressive disclosure** and **automatic task sizing (`S` / `M` / `L`)** so it stays cheap on small edits *and* powerful on large repos. It keeps `SKILL.md` ultra-lean for fast everyday fixes, and loads `references/full-protocol.md` only when a task needs map-first navigation, hat switching (`Lead -> Auditor -> Implementer -> Reviewer -> QA`), persistent do/do-not memory (`.orces/map.md`), or **max 1 sub-agent** escalation.
 
 ## The Problem
 
@@ -11,58 +11,41 @@ AI coding sessions routinely burn tokens and drift off-scope for three reasons:
 2. **Over-engineering:** Simple fixes trigger unrequested refactors, extra abstractions, and formatting churn.
 3. **Sub-agent sprawl:** Spawning multiple agents for small or overlapping tasks multiplies context cost and slows execution.
 
-`orces` enforces a lean operational protocol that removes those three failure modes while keeping 100% of your selected model's analytical strength.
+`orces` removes those failure modes while keeping 100% of your chosen model's reasoning strength.
 
 ## How It Works
 
 ```text
-/orces <task>
+/orces <task>   (or: /orces rebuild)
    │
    ▼
-Phase 0: Map Check ──► .orces/map.md missing? ──► Phase 1A: One-Time Index
-   │                                                    (writes .orces/map.md)
-   ▼ (exists)
-Phase 1B: Map Lookup (0 repo re-scans; open only target files & line ranges)
-   │
-   ▼
-Phase 2: Minimal Plan & Routing
-   ├── Default: 1 Agent (sequential execution)
-   └── Large cross-domain only: Max 1 Sub-Agent (compressed I/O contract)
-   │
-   ▼
-Phase 3: Surgical Edit (root cause only; Safety Gate for destructive ops)
-   │
-   ▼
-Phase 4: Incremental Map Sync (update only changed lines, or skip if unchanged)
-   │
-   ▼
-Phase 5: Targeted Verification (narrowest test/lint/typecheck/build)
-   │
-   ▼
-Phase 6: Concise Report (Changed / Map Sync / Verification)
+Task Sizing in lean SKILL.md
+   ├── S (Small)  ──► Skip map & full protocol ──► Edit target lines ──► Quick check ──► 1–3 line reply
+   ├── M (Medium) ──► Load .orces/map.md + full-protocol.md ──► Solo hats (Lead→Auditor→Implementer→Reviewer→QA)
+   └── L (Large)  ──► Same as M + max 1 Sub-Agent (objective load triggers; main agent owns final merge & verify)
 ```
 
-## Key Features & Design Principles
+## Key Features
 
-- **One-Time Structural Index:** Pays the discovery cost once per project and saves a terse, searchable architecture snapshot to `.orces/map.md`.
-- **Map-First, Zero Re-Read Protocol:** Subsequent tasks start from the map and read only the exact files and line ranges needed.
-- **Incremental Map Sync:** Updates only affected entries when files are added, moved, deleted, or change responsibility. Includes stale-entry fallback without full re-indexing.
-- **Strict Agent Scaling:** Default is 1 agent. Maximum is 1 sub-agent, reserved strictly for large multi-module audits or tasks spanning ≥ 2 distinct domains. No recursive spawning.
-- **Context Compression, Full Intelligence:** Reduces prompt bloat, redundant reads, and verbose narration—never the depth of technical reasoning.
-- **Safety & Verification Gates:** Asks confirmation before destructive changes (bulk deletes, schema migrations, breaking public contracts) and verifies with the smallest relevant check.
-- **Tight 3-Part Output:** Every task ends with `Changed`, `Map Sync`, and `Verification`.
+- **Progressive Disclosure (`S` / `M` / `L`):** Keeps `SKILL.md` tiny so small tasks pay minimal prompt overhead; loads `references/full-protocol.md` only for medium/large tasks.
+- **Persistent Do / Do-Not Memory:** Stores durable local rules, required test flags, and files/contracts that must not be broken inside `.orces/map.md` (`Conventions & Do-Not-Touch`, ≤ 8 lines).
+- **One-Time Structural Index (~200-line cap):** Captures root layout, domains, entry points, dependencies, contracts, tests, and local rules in `.orces/map.md`. Monorepos split into `.orces/map-<domain>.md`.
+- **Map-First + Lightweight Stale Check:** Uses `git diff --name-only <rev> HEAD` to spot externally changed files without re-scanning the repo.
+- **Explicit Refresh (`/orces rebuild`):** Rebuild `.orces/map.md` cleanly after major merges or branch switches.
+- **Solo-First Orchestra (Max 1 Sub-Agent):** One agent wears the full team's hats sequentially. Escalates to at most 1 sub-agent only under objective load triggers (e.g., > 6 files across ≥ 2 distinct domains, genuinely independent workstreams, or context crowding).
+- **Default Read-Only Sub-Agent:** Specialists return compressed `file:line` findings by default; disjoint edits are allowed only with zero file overlap. The main agent always owns integration, self-review, map sync, and verification.
+- **Anti-Loop 3-Way Pivot:** After 2 failed attempts, stops patching blindly and classifies the blocker: implementation bug, wrong assumption/stale map, or ambiguous requirement (asks 1 sharp question).
+- **Self-Review + Risk-Scaled Verification:** Checks the diff for edge cases and contract drift before running the narrowest check matching the change's risk.
 
 ## Installation
 
-Clone this repository once, then copy or symlink `SKILL.md` (and `references/`) into your tool's skill directory.
+Clone this repository once, then copy `SKILL.md` and `references/` into your tool's skill directory.
 
 ```bash
 git clone https://github.com/heliosparta18/orces-rules.git
 ```
 
 ### Antigravity IDE
-Copy `SKILL.md` and `references/` into your global skills folder:
-
 - **macOS / Linux:** `~/.gemini/config/skills/orces/`
 - **Windows (PowerShell):** `$env:USERPROFILE\.gemini\config\skills\orces\`
 
@@ -72,8 +55,6 @@ cp -r orces-rules/SKILL.md orces-rules/references ~/.gemini/config/skills/orces/
 ```
 
 ### Claude Code
-Install as a project or personal skill:
-
 - **Personal (all projects):** `~/.claude/skills/orces/`
 - **Project-local:** `.claude/skills/orces/`
 
@@ -83,8 +64,6 @@ cp -r orces-rules/SKILL.md orces-rules/references ~/.claude/skills/orces/
 ```
 
 ### OpenCode
-Place the skill folder in your OpenCode skills directory:
-
 - **Global:** `~/.config/opencode/skills/orces/`
 - **Project-local:** `.opencode/skills/orces/`
 
@@ -94,43 +73,46 @@ cp -r orces-rules/SKILL.md orces-rules/references ~/.config/opencode/skills/orce
 ```
 
 ### Cursor
-Add the protocol as a project rule (`.cursor/rules/orces.mdc`) or reference `SKILL.md` directly:
+Copy `SKILL.md` as a project rule and keep `references/` nearby so `M`/`L` tasks can load the full protocol:
 
 ```bash
 mkdir -p .cursor/rules
 cp orces-rules/SKILL.md .cursor/rules/orces.mdc
+cp -r orces-rules/references .cursor/rules/references
 ```
+
+*(Single-file copy of `SKILL.md` alone still covers `S` tasks, core guardrails, and the inline map fallback.)*
 
 > Tip: Add `.orces/` to your project's `.gitignore` so local maps stay out of version control (a ready-to-use `.gitignore` is included in this repo).
 
 ## Usage
 
-Run `/orces` followed by a concrete engineering task:
-
 ```text
 /orces fix expired refresh tokens returning 500 instead of 401
 /orces refactor billing webhook verification into a shared helper
 /orces audit auth and orders modules for missing tenant checks
+/orces rebuild
 ```
 
-### When to Use `/orces` vs. Direct Prompt
+### When to Use `/orces` vs. Honest Limits
 
-| Task | Use `/orces`? | Why |
-|------|---------------|-----|
+| Situation | Use `/orces`? | Why |
+|-----------|---------------|-----|
 | Multi-file bug or unfamiliar repo | Yes | Map lookup avoids repeated repo scans |
-| Refactor across modules | Yes | Enforces minimal scope, incremental sync, and targeted checks |
+| Cross-module refactor | Yes | Enforces minimal scope, self-review, sync, and targeted checks |
 | Large cross-domain audit (≥ 2 domains) | Yes | Allows max 1 sub-agent with compressed handoff |
-| Single-line typo fix | No | Direct edit is already cheaper |
-| Pure Q&A on a pasted snippet | No | No repository navigation needed |
+| Major branch switch or pull | `/orces rebuild` | Refreshes `.orces/map.md` cleanly |
+| Tiny repo (< 5 files) | No | Indexing overhead can cost more than reading files directly |
+| Single-line typo or known 1-file edit | Optional (Fast Path) | Handled directly with near-zero ceremony; direct prompt still saves skill prompt overhead |
 
 ## Compatibility
 
-`orces` is completely standalone—no extra skills, MCP servers, or plugins are required. If you already use minimalist coding guidelines alongside it, they pair cleanly without conflict.
+`orces` is pure markdown and fully standalone—no extra skills, CLIs, MCP servers, or plugins are required. It pairs cleanly with other minimalist coding guidelines if you already use them.
 
 ## Examples
 
-- [`examples/01-targeted-bugfix.md`](examples/01-targeted-bugfix.md) — Single-agent bugfix using an existing `.orces/map.md` (zero re-scans).
-- [`examples/02-large-module-refactor.md`](examples/02-large-module-refactor.md) — Cross-module refactor using the max-1 sub-agent escalation contract.
+- [`examples/01-targeted-bugfix.md`](examples/01-targeted-bugfix.md) — Solo bugfix using an existing `.orces/map.md` (zero re-scans).
+- [`examples/02-large-module-refactor.md`](examples/02-large-module-refactor.md) — Cross-module refactor using the max-1 read-only sub-agent escalation contract.
 
 ## License
 
