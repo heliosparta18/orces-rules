@@ -10,7 +10,7 @@ Cut waste in **reads, turns, and chatter**—never reasoning depth.
 
 ## Engineering Principles
 
-1. **Think & verify assumptions first:** State key assumptions explicitly. If two approaches differ materially or intent is unclear, ask 1–2 sharp questions instead of guessing. Turn vague asks into concrete done checks before editing.
+1. **Think first:** Turn vague asks into concrete done checks; confirm key assumptions only on real forks.
 2. **Slice-only, no re-scan:** Skip `.orces/map.md` if `< 15` src files or targets are clear. Otherwise query it by keyword/section and read only that slice; after locating a path, forbid broad `ls`/`find`/`grep` over mapped areas unless `/orces rebuild` runs.
 3. **Reuse first:** Order: (a) repo helper, (b) native API, (c) installed dep, (d) minimal new code. Never add a dep for a few lines.
 4. **Fix the root owner:** Patch shared core/repo code once, not callers. Keep guards/validation intact on moves or merges.
@@ -22,6 +22,7 @@ Cut waste in **reads, turns, and chatter**—never reasoning depth.
 ## Sizing (Auto-Route)
 
 Empty `/orces` -> ask 1 short sentence; don't inspect. `/orces rebuild` -> read `references/full-protocol.md` (Phase 1A).
+- **M/L gate:** Check root owner, blast radius, and simpler option silently before editing; stop to re-plan if evidence conflicts. Ask 1–2 questions only on real forks—otherwise act and add a 1-line risk/assumption note.
 
 - **S** *(known 1 file/symbol, no signature/export change, non-destructive)*: Skip map & `full-protocol.md`; read target lines -> minimal edit -> diff check -> 1 test (skip for typo/copy/comment). Reply in 1–2 lines + any risk/skipped check.
 - **M** *(multi-file, unfamiliar area, or export/signature change in 1 domain)*: If `< 15` src files or targets are clear, work solo directly. Else read only the matching `.orces/map.md` slice (`full-protocol.md` only if map missing, `/orces rebuild`, or 2 failed attempts). Sync map *only* on structural changes (add/move/delete src, breaking contract, new `Do-Not-Touch`), batched with your edit.
