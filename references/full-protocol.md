@@ -12,17 +12,16 @@ Switch hats internally in order—avoid verbose phase narration.
 
 ### [Lead] Phase 1A: One-Time Index
 - Scan repository structure once, excluding build outputs, lockfiles, vendored dependencies, binaries, and generated files.
-- Categorize: `Root`, `Entry Points`, `Modules & Core Files`, `Dependencies`, `Contracts`, `Config & Tests`, and `Conventions & Do-Not-Touch` (max 5–8 lines: durable rules, required test flags, and what must not be changed).
-- Header marker: `updated: YYYY-MM-DD | rev: <short-git-hash-or-none>`.
+- Categorize in sorted alphabetical order: `Root`, `Entry Points`, `Modules & Core Files`, `Dependencies`, `Contracts`, `Config & Tests`, and `Conventions & Do-Not-Touch` (max 5–8 lines: durable rules, required test flags, and what must not be changed).
+- **Cache stability:** Omit volatile fields (timestamps, line counts, commit hashes, session notes) so the map stays byte-stable for prompt caching.
 - **Size cap (~200 lines):** One line per file/module, no code dumps. For large monorepos exceeding ~200 lines, keep `.orces/map.md` as a thin index and split details into `.orces/map-<domain>.md`.
 - Follow `references/map-template.md` when creating a new map.
 
-### [Lead] Phase 1B: Map Lookup & Stale Check
+### [Lead] Phase 1B: Map Lookup (Slice-Only)
 - Skip reading `.orces/map.md` if the repo has `< 15` source files or exact target files are already clear.
-- Otherwise read `.orces/map.md` (only the matching section, plus only the relevant `.orces/map-<domain>.md` if split).
+- Otherwise query `.orces/map.md` by keyword/section and read **only the matching slice** (plus only the relevant `.orces/map-<domain>.md` if split)—never load the whole file unnecessarily.
 - Always respect every line under `Conventions & Do-Not-Touch`.
-- If git is available and `rev:` is set, run `git diff --name-only <rev> HEAD` and sync only changed/renamed/deleted paths before proceeding.
-- Identify the smallest file set linked to the task; use targeted symbol/keyword search only inside those paths to locate line numbers.
+- After locating a path via the map, forbid broad `ls`/`find`/`grep` scans over already-mapped areas unless `/orces rebuild` runs. Use targeted symbol/keyword search only inside those matched files to locate line numbers.
 
 ### [Lead] Phase 2: Plan, Ambiguity Check & Routing
 - Form a tight 1–5 step plan naming target files and the verification command.
@@ -52,7 +51,7 @@ Switch hats internally in order—avoid verbose phase narration.
 
 ### [Reviewer] Phase 5: Self-Review & Incremental Map Sync
 - **Self-review (1 fast pass):** Check the diff against the task goal—verify edge cases, null/error paths, contract drift, `Do-Not-Touch` compliance, and zero out-of-scope edits.
-- **Structural-only map sync:** Update **only the affected lines** in `.orces/map.md` (and bump `updated:` / `rev:`), **batched in the same turn as your edit**, only when source files are added/moved/deleted, module boundaries or breaking public contracts change, or you learn a durable `Do-Not-Touch` rule. Skip sync for small additive edits inside already-mapped files or standalone test additions. Never rewrite the whole map.
+- **Structural-only map sync:** Update **only the affected lines** in sorted alphabetical order in `.orces/map.md` (no volatile metadata), **batched in the same turn as your edit**, only when source files are added/moved/deleted, module boundaries or breaking public contracts change, or you learn a durable `Do-Not-Touch` rule. Skip sync for small additive edits inside already-mapped files or standalone test additions. Never rewrite the whole map.
 
 ### [QA] Phase 6: Risk-Scaled Verification
 - Single-file internal fix -> targeted unit test or syntax/type check.
@@ -63,7 +62,8 @@ Switch hats internally in order—avoid verbose phase narration.
 ## Anti-Token-Waste Guardrails
 
 Forbidden once `.orces/map.md` exists:
-- Repo-wide `find`, `ls -R`, `tree`, or wide glob scans.
+- Repo-wide `find`, `ls -R`, `tree`, `grep`, or wide glob scans over already-mapped areas (unless `/orces rebuild` runs).
+- Loading the entire `.orces/map.md` when a keyword/section slice is enough.
 - Reading whole files when only one function or line range is relevant.
 - Re-reading unchanged mapped files already in context.
 - Rewriting the entire map for localized edits.
