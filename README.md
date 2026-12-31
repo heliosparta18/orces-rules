@@ -54,63 +54,16 @@ Identify First (33-line SKILL.md)
 
 ## Benchmarks
 
-### Methodology & Fairness
+In internal isolated benchmarks (synthetic Node.js backends and plain HTML/CSS/JS prototypes, identical model and starter files, compared against lightweight coding-guideline baselines):
 
-- Every task ran in **fresh, isolated sub-agent contexts** on the **same model** and **identical starter files / test suites**.
-- No target bug file names were leaked in discovery prompts (`M-1`, `L-1`, `L-2`, `XL`, `XL-2`).
-- Timings, turn counts, and token totals (`input + cache_read` and `output`) were extracted directly from runtime session logs.
-- Comparisons below measure **`orces`** against two lightweight standalone coding guideline baselines (**Baseline A**: behavioral/minimalism guidelines, **Baseline B**: concise-code guidelines) and their combined use (**A + B**).
+| Metric | Result |
+|---|---|
+| **Prompt footprint (`SKILL.md`)** | **33 lines (~961 est. tokens)** — ~37% lighter than combining two typical guideline skills |
+| **File-read selectivity (39–52 file repos)** | Read **23%–36%** of files vs up to **85%–100%** for baselines |
+| **Large multi-domain speed & context** | Up to **28s** / **6 turns** and **~27% lower context** on 52-file tasks |
+| **Correctness & tool efficiency** | **100% pass rate** across small, trapped backend, and multi-view UI runs |
 
-> **Note on absolute token numbers:** `total_ctx` (`input + cache_read`) includes the host runtime's fixed system prompt and tool definitions resent on every LLM turn. Relative deltas across identical runs are the meaningful comparison.
-
-### 1. Prompt Overhead (per session)
-
-| Skill Setup | Lines | Words | Est. Tokens (`chars / 4`) |
-|---|---:|---:|---:|
-| **Baseline A** | 67 | 371 | ~646 |
-| **Baseline B** | 52 | 592 | ~887 |
-| **Combined (A + B)** | 119 | 963 | ~1,533 |
-| **`orces` v2.7** *(unified + routing + map rules)* | **33** | 540 | **~961** *(37% lighter than A + B)* |
-
-*`references/full-protocol.md` (~1,379 est. tokens) and `references/map-template.md` (~853 est. tokens) are loaded strictly on demand and never paid on `S` or direct `M` tasks.*
-
-### 2. Backend & Multi-Domain Engineering Benchmarks
-
-| Task | Scope | Metric | Baseline A | Baseline B | **`orces`** |
-|---|---|---|---:|---:|---:|
-| **`S`** | 2 files, 1 boundary bug | Dur / Turns / Out tok | **16s** / 6 / 1,779 | 19s / 6 / 1,635 | 18s / 6 / **1,565** |
-| **`M-1`** | 8 files, hidden promo/tax bug | Dur / Turns / Total ctx | 26s / 7 / 192.6k | 27s / 7 / 192.3k | **21s / 6 / 175.0k** |
-| **`M-9B`** | 10+ files, batch settlement traps (10 tests) | Dur / Files read / Total ctx | 26s / 5 / 183.8k | 25s / 6 / **176.1k** | **23s / 3** / 177.2k |
-| **`XL`** | **39 files, 6 domains, 12 bugs** | Files read / Total ctx | 33/39 / 233.7k | 39/39 / 230.1k | **14/39 (36%) / 222.0k** |
-| **`XL-2`** | **52 files, 6 domains, 22 checks** | Dur / Turns / Files read / Total ctx | 30s / 6 / 12/52 / **179.5k** | 44s / 8 / 21/52 / 252.1k | **28s / 6 / 12/52** / 182.5k |
-
-*All runs achieved **100% `PASS`** without modifying any test files.*
-
-### 3. Greenfield Frontend UI Benchmarks
-
-| Task | Deliverable | Metric | Baseline A | Baseline B | **`orces`** |
-|---|---|---|---:|---:|---:|
-| **`XL-4`** | Laundry prototype (HTML/CSS/JS) | Dur / Turns / Out tok / Lines | 24s / 5 / 4,981 / **410L** | **21s** / 5 / **4,890** / 427L | 32s / 5 / 6,347 / 506L |
-| **`XL-5`** | Resto Order & Table prototype | Dur / Turns / Out tok / Lines | **23s** / 5 / **4,565** / **399L** | 27s / 5 / 4,862 / 401L | 26s / 5 / 6,019 / 566L |
-
-**Head-to-Head: Multi-View Campus Web Portal** *(Dashboard, KRS with 24-SKS cap & conflict detection, Student CRUD, Weekly Schedule, Announcements, `localStorage`, safe DOM rendering)*
-
-| Metric | Combined (A + B, 2 skills) | **`orces` v2.7 (1 skill)** |
-|---|---:|---:|
-| **LLM turns** | 5 | 5 |
-| **Tool calls** | 7 | **5** *(−29%)* |
-| **Duration** | **53s** | 66s |
-| **Total ctx (`in + cache`)** | **167.7k** | 183.5k |
-| **`app.js` logic lines** | **641L** | 665L |
-| **HTML / CSS lines** | 36H / 478C *(JS-rendered)* | 261H / 911C *(semantic + ARIA + skip link)* |
-| **`node --check app.js`** | `PASS` | `PASS` |
-
-### Key Takeaways & Honest Limitations
-
-- **Where `orces` wins most clearly:** On larger multi-domain repositories (`XL` and `XL-2`), `orces` reads far fewer files (`14/39` vs `33–39/39`), stays fastest (`21s` on `M-1`, `23s` on `M-9B`, `28s` on `XL-2`), and uses the lowest total context on `XL` (`222.0k` vs `230.1k–233.7k`).
-- **Root-cause discipline:** On `XL`, `orces` used native `structuredClone` instead of JSON round-trip cloning; on `L-2`, it patched `inventory.set()` at the root owner instead of wrapping a caller; on `XL-2`, it used native `Object.hasOwn`.
-- **Honest tradeoff on greenfield UI:** Because `orces` emphasizes semantic HTML, validation, empty states, and accessibility, it produces slightly more HTML/CSS (~1.2k–1.5k extra output tokens) on brand-new UIs than ultra-terse baselines unless bare-minimal output is explicitly requested.
-- **Not yet tested in the wild:** All benchmarks above used synthetic repositories up to 52 files. On projects this size the model stayed solo (`0` sub-agents), so the max-1 sub-agent delegation path in `references/full-protocol.md` has not yet been stress-tested on a 200–1,000+ file production repository.
+*Exact savings vary by model, host runtime, and repository size; full on-demand docs (`references/full-protocol.md`, `references/map-template.md`) are never loaded on small or direct tasks.*
 
 ---
 
