@@ -63,6 +63,8 @@ In internal isolated benchmarks (synthetic Node.js backends and plain HTML/CSS/J
 | **Large multi-domain speed & context** | Up to **28s** / **6 turns** and **~27% lower context** on 52-file tasks |
 | **Correctness & tool efficiency** | **100% pass rate** across small, trapped backend, and multi-view UI runs |
 
+Across our internal tests, **`orces` consistently outperformed both baselines on large multi-domain tasks**—reading fewer files and keeping prompt overhead lower than combining them—while matching them on small edits.
+
 *Exact savings vary by model, host runtime, and repository size; full on-demand docs (`references/full-protocol.md`, `references/map-template.md`) are never loaded on small or direct tasks.*
 
 ---
