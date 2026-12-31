@@ -1,59 +1,45 @@
 ---
 name: orces
-description: Solo-first, token-efficient engineering skill that scales automatically to task size (S/M/L). Keeps prompt overhead minimal for small direct edits while unlocking map-first navigation, persistent do/do-not memory, hat switching, and max-1 sub-agent escalation for medium and large tasks.
+description: Solo-first, token-efficient engineering skill that scales by task size (S/M/L). Minimal prompt overhead on small tasks; map-first navigation, do/do-not memory, and max-1 sub-agent escalation on larger repos.
 triggers: ["/orces", "/orces rebuild"]
 ---
 
 # orces
 
-Cut waste in **discovery, reading, and chatter**—never in reasoning quality. Size every task first (`S` / `M` / `L`) and pay only for what it needs.
+Cut waste in **discovery, reading, and chatter**—never reasoning quality. Size every task (`S`/`M`/`L`) and pay only for what it needs.
 
-## Non-Negotiables
+## Rules
 
-1. **No blind repo scans:** Never scan the whole folder for a known file/symbol, and never re-scan once `.orces/map.md` exists.
-2. **Solo first:** Run in 1 agent by default. Max **1 sub-agent** only for `L` tasks (no recursive spawning).
-3. **Minimal edits:** Touch only root-cause lines. No unrequested refactors, renames, abstractions, formatting churn, or extra dependencies.
-4. **Respect memory & gates:** Always obey `Conventions & Do-Not-Touch` in `.orces/map.md`. Pause and confirm before destructive or breaking public-contract changes.
+1. **Identify before reading:** Check if target files are already clear and repo size is `< 15` source files before opening `.orces/map.md`. Never scan the whole folder for a known file/symbol; never re-scan once `.orces/map.md` is used.
+2. **Solo first:** Default 1 agent. Max **1 sub-agent** only for `L` tasks (no recursive spawning).
+3. **Minimal edits:** Change only root-cause lines. No unrequested refactors, renames, abstractions, formatting churn, or extra deps.
+4. **Memory & safety:** Obey `Conventions & Do-Not-Touch` in `.orces/map.md`. Confirm before destructive or breaking public-contract changes.
+5. **Batch aggressively:** Issue independent reads in one turn and independent edits in one turn—fewer turns save more tokens than shorter prose.
 
 ## Task Sizing (Auto-Route)
 
-If `/orces` is sent with no task, ask one short sentence for the task—do not inspect the repo. If `/orces rebuild`, jump to `references/full-protocol.md` (Phase 1A).
+Empty `/orces` -> ask 1 short sentence for the task; don't inspect yet. `/orces rebuild` -> read `references/full-protocol.md` (Phase 1A).
 
-- **S — Small** *(exact file/symbol known, 1 file, no export/signature change, no shared contract or destructive op)*
-  - Skip map creation, `git diff`, `references/full-protocol.md`, planning, and sub-agents.
-  - Read only the target line range -> minimal edit -> quick diff check -> 1 related test (skip tests for pure typo/comment/copy).
-  - Leave `.orces/map.md` untouched unless path/role changed. Reply in 1–3 lines (`Changed` + `Verification`).
+- **S** *(known 1 file/symbol, no export/signature change, no destructive op)*
+  - Skip map, `git diff`, `full-protocol.md`, and sub-agents.
+  - Read target lines -> minimal edit -> diff sanity check -> 1 related test (skip for typo/comment/copy). Reply in 1–3 lines.
 
-- **M — Medium** *(multi-file, unfamiliar area, or shared contract within 1 domain)*
-  - Read `.orces/map.md` first (create it once if missing using `references/map-template.md`, or inline minimal shape below).
-  - Read `references/full-protocol.md` first, then run in **solo mode** (1 agent switching hats: `Lead -> Auditor -> Implementer -> Reviewer -> QA`).
+- **M** *(multi-file, unfamiliar area, or export/signature change in 1 domain)*
+  - **Repo < 15 source files OR target files already clear:** Skip `.orces/map.md` (even if it exists) and `full-protocol.md`; read only the target files directly.
+  - **Repo ≥ 15 source files AND location unclear:** Read `.orces/map.md` first (only the relevant section/domain map if split). Only read `references/full-protocol.md` if map is missing, `/orces rebuild`, or after 2 failed attempts.
+  - **Structural-only sync:** Update `.orces/map.md` *only* when a map is active and source files are added/moved/deleted, module/breaking-contract changes occur, or a new `Do-Not-Touch` rule appears—batched in the same turn as your edit. Skip sync for small additive edits inside already-mapped files.
 
-- **L — Large** *(> 6 files across ≥ 2 distinct domains, independent workstreams, or context crowding)*
-  - Read `.orces/map.md` and `references/full-protocol.md` first.
-  - May escalate to **max 1 sub-agent** (default read-only specialist; disjoint co-editor only with zero file overlap). Main agent owns integration, map sync, self-review, and verification.
+- **L** *(> 6 files across ≥ 2 domains, independent workstreams, or context crowding)*
+  - Work solo straight from `SKILL.md` first (zero extra turn).
+  - Read `references/full-protocol.md` **only** when actually (a) creating/rebuilding `.orces/map.md`, (b) spawning **1 sub-agent** (default read-only specialist; disjoint co-editor only with zero overlap), or (c) stuck after 2 failed attempts.
+  - If escalating, main agent owns merge, batched structural-only map sync, self-review, and verification.
 
-## Map Memory Fallback (Inline)
+## Inline Map Fallback
 
-If `.orces/map.md` is missing and `references/map-template.md` is unavailable, create it compactly (~200 lines max, keep `.orces/` gitignored):
+If `.orces/map.md` is missing (≥ 15 files) and `references/map-template.md` is unavailable, keep it ≤ 200 lines and gitignored:
 
-```markdown
-# Project Map
-updated: YYYY-MM-DD | rev: <short-hash-or-none>
-## Root / ## Entry Points / ## Modules & Core Files / ## Dependencies / ## Contracts / ## Config & Tests
-- `path/to/file` — role (<12 words)
-## Conventions & Do-Not-Touch (<=8 lines)
-- what to follow, required test flags, and files/rules that must not be broken
-```
+`updated: YYYY-MM-DD | rev: <hash-or-none>` + sections `Root`, `Entry Points`, `Modules & Core Files`, `Dependencies`, `Contracts`, `Config & Tests` (`- \`path\` — role`), plus `Conventions & Do-Not-Touch` (≤ 8 lines).
 
-## Output Contract (M / L)
+## Output (M / L)
 
-```markdown
-**Changed**
-- `path/to/file` — what changed (1 line)
-
-**Map Sync**
-- `unchanged` | updated lines in `.orces/map.md`
-
-**Verification**
-- `<command>` — PASS | FAIL (short error if failed)
-```
+`**Changed**` (`path — 1-line summary`), `**Map Sync**` (`unchanged` or updated lines), `**Verification**` (`command — PASS|FAIL`).

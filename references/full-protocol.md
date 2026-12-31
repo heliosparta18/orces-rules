@@ -1,6 +1,6 @@
-# orces Full Protocol (M / L Tasks)
+# orces Full Protocol (On-Demand Only)
 
-Loaded **only** for Medium (`M`), Large (`L`), or `/orces rebuild` tasks. Small (`S`) tasks stay on the Fast Path in `SKILL.md`.
+Read **only** when actually (a) creating or rebuilding `.orces/map.md` (repo ≥ 15 source files and unclear target location), (b) spawning **1 sub-agent**, or (c) stuck after 2 failed attempts. Otherwise execute solo straight from `SKILL.md`.
 
 ## Solo-First Engineering Flow (Phase 0 – Phase 6)
 
@@ -18,7 +18,8 @@ Switch hats internally in order—avoid verbose phase narration.
 - Follow `references/map-template.md` when creating a new map.
 
 ### [Lead] Phase 1B: Map Lookup & Stale Check
-- Read `.orces/map.md` (and only the relevant `.orces/map-<domain>.md` if split).
+- Skip reading `.orces/map.md` if the repo has `< 15` source files or exact target files are already clear.
+- Otherwise read `.orces/map.md` (only the matching section, plus only the relevant `.orces/map-<domain>.md` if split).
 - Always respect every line under `Conventions & Do-Not-Touch`.
 - If git is available and `rev:` is set, run `git diff --name-only <rev> HEAD` and sync only changed/renamed/deleted paths before proceeding.
 - Identify the smallest file set linked to the task; use targeted symbol/keyword search only inside those paths to locate line numbers.
@@ -51,7 +52,7 @@ Switch hats internally in order—avoid verbose phase narration.
 
 ### [Reviewer] Phase 5: Self-Review & Incremental Map Sync
 - **Self-review (1 fast pass):** Check the diff against the task goal—verify edge cases, null/error paths, contract drift, `Do-Not-Touch` compliance, and zero out-of-scope edits.
-- **Incremental map sync:** If files were added, moved, deleted, changed responsibility/exports, or you learned a durable `Do-Not-Touch` rule, update **only the affected lines** in `.orces/map.md` (and bump `updated:` / `rev:`). Never rewrite the whole map. Otherwise leave it untouched.
+- **Structural-only map sync:** Update **only the affected lines** in `.orces/map.md` (and bump `updated:` / `rev:`), **batched in the same turn as your edit**, only when source files are added/moved/deleted, module boundaries or breaking public contracts change, or you learn a durable `Do-Not-Touch` rule. Skip sync for small additive edits inside already-mapped files or standalone test additions. Never rewrite the whole map.
 
 ### [QA] Phase 6: Risk-Scaled Verification
 - Single-file internal fix -> targeted unit test or syntax/type check.
