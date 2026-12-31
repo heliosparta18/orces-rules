@@ -4,6 +4,9 @@
 # Temporary reference clones
 .tmp_ref/
 
+# Local benchmark experiments
+test-skill/
+
 # OS metadata
 .DS_Store
 Thumbs.db
