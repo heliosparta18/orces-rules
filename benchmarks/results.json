@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "skillVersion": "v2.0",
+  "promptFootprint": {
+    "estimationMethod": "chars / 4",
+    "items": [
+      { "name": "Baseline A (lightweight guideline)", "lines": 67, "chars": 2585, "estTokens": 646 },
+      { "name": "orces (v2.0 baseline)", "lines": 33, "chars": 3981, "estTokens": 995 },
+      { "name": "Baseline B (workflow guideline)", "lines": 52, "chars": 3548, "estTokens": 887 },
+      { "name": "Combined (Baseline A + B)", "lines": 119, "chars": 6133, "estTokens": 1533 }
+    ],
+    "lighterThanCombinedPct": 34
+  },
+  "observedMetrics": {
+    "fileReadSelectivityLargeRepos": {
+      "repoFilesRange": "39-52",
+      "orcesPct": "23%-36%",
+      "baselinePct": "85%-100%"
+    },
+    "largeMultiDomain52Files": {
+      "durationSeconds": 28,
+      "turns": 6,
+      "contextReductionPct": 27
+    },
+    "smallBackendVsCombined": {
+      "orcesContextTokens": 138916,
+      "combinedContextTokens": 141574,
+      "outputTokenReductionPct": 7.2,
+      "orcesToolCalls": 5,
+      "combinedToolCalls": 6
+    },
+    "passRatePct": 100
+  },
+  "limitations": [
+    "Synthetic repositories up to 52 files only.",
+    "Real 200+ file production repo validation for byte-stable .orces/map.md and 1 sub-agent escalation is still pending.",
+    "Exact token totals vary by model, host runtime, and prompt caching."
+  ]
+}

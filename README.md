@@ -1,70 +1,63 @@
-# orces-rules
+<div align="center">
+  <img src="assets/logo.png" width="120" alt="orces logo" />
+  <h1>orces</h1>
+  <p><strong>Solo-first, token-efficient engineering skill for AI coding agents — triggered via <code>/orces</code>.</strong></p>
+  <p>
+    <img src="https://img.shields.io/badge/license-MIT-0d0d0d.svg" alt="MIT License" />
+    <img src="https://img.shields.io/badge/format-pure%20markdown-2b2b2b.svg" alt="Pure Markdown" />
+    <img src="https://img.shields.io/badge/trigger-%2Forces-0d0d0d.svg" alt="Trigger /orces" />
+    <img src="https://img.shields.io/badge/SKILL.md-33%20lines%20%C2%B7%20~995%20tok-1f1f1d.svg" alt="33 lines ~995 tok" />
+  </p>
+</div>
 
-![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
-![Format: Markdown](https://img.shields.io/badge/format-pure%20markdown-lightgrey.svg)
-![Trigger: /orces](https://img.shields.io/badge/trigger-%2Forces-black.svg)
-![Prompt Size: 33 lines](https://img.shields.io/badge/SKILL.md-33%20lines%20%C2%B7%20~995%20tok-success.svg)
+<p align="center">
+  <img src="assets/before-after.svg" alt="Workflow contrast: without vs with /orces" width="100%" />
+</p>
 
-A solo-first, token-efficient engineering skill for AI coding agents, triggered via **`/orces`**.
-
-`orces` combines root-cause precision, explicit assumption checking, reuse-first simplicity, aggressive turn batching, and optional map-first navigation in a single **33-line `SKILL.md` (~995 est. tokens)** — ~34% lighter than combining two similar coding-discipline skills (~1,500 est. tokens). It trims wasted **reads, turns, and chatter** without degrading your model's reasoning depth.
-
----
-
-## Why `orces`?
-
-AI coding sessions typically waste tokens and drift off-scope for three reasons:
-
-1. **Redundant discovery & extra turns:** Re-scanning mapped folders, reading unrelated files, or splitting independent reads/edits across unnecessary round-trips.
-2. **Scope drift:** Simple asks trigger unrequested abstractions, filler comments, or bloated implementations.
-3. **Sub-agent sprawl:** Spawning multiple agents for routine or overlapping tasks multiplies context cost and slows execution.
-
-`orces` eliminates those failure modes while keeping execution **solo by default** and escalating to **at most 1 sub-agent** only when real cross-domain load demands it.
+Most agent sessions don't fail from weak reasoning—they burn budget on repeated scans, split turns, widened diffs, and progress chatter. **`orces`** directs the whole workflow in **one 33-line `SKILL.md` (~995 est. tokens)**: disciplined like a small engineering team, executed solo by default, and quiet until verification passes.
 
 ---
 
 ## How It Works
 
-```text
-/orces <task>   (or: /orces rebuild)
-   │
-   ▼
-Identify First (33-line SKILL.md)
-   ├── S (Small)   ──► Skip map & full protocol ──► Edit target lines ──► Verify ──► 1–2 line reply
-   ├── M (Medium)  ──► <15 src files or clear targets? Work solo directly (no map read/sync)
-   │                   Otherwise read only relevant .orces/map.md section + structural-only sync
-   └── L (Large)   ──► Start solo; read references/full-protocol.md ONLY to build/rebuild map,
-                       escalate to max 1 sub-agent, or pivot after 2 failed attempts
-```
+<p align="center">
+  <img src="assets/routing-flow.svg" alt="orces S/M/L routing flow" width="100%" />
+</p>
+
+- **`S` / Fast-path:** Clear 1–2 file task in 1 domain — skip planning and maps, edit directly, verify, report in 1–2 lines.
+- **`M`:** Under 15 source files or clear targets → work solo directly. Otherwise read only the matching `.orces/map.md` slice and sync only structural changes.
+- **`L`:** Start solo from `SKILL.md`. Load `references/full-protocol.md` only to build/rebuild `.orces/map.md`, escalate to **at most 1 sub-agent**, or pivot after 2 failed attempts.
 
 ---
 
-## Core Engineering Principles
+## Core Rules
 
-1. **Think & verify assumptions first** — State key assumptions explicitly, ask 1–2 sharp questions when intent or tradeoffs are ambiguous, and turn vague asks into concrete done checks.
-2. **Identify before reading** — Skip `.orces/map.md` when the repo has `< 15` source files or target files are already clear. Never re-scan mapped areas.
-3. **Reuse before writing** — Existing repo helper → native platform API → installed dependency → minimum new code.
-4. **Fix the root owner** — Patch shared core/repo logic once instead of wrapping callers. Preserve error handling and validation when moving or merging code.
-5. **Match scope, lean craft** — On edits, touch only root-cause lines and remove only orphans created by your change. On new files, match the ask: bare-minimal for prototypes, light polish for ready-to-use asks, full depth only when requested.
-6. **Batch aggressively** — Issue independent reads in one turn and independent edits in one turn to eliminate extra round-trips.
-7. **Solo first (max 1 sub-agent)** — Run in 1 agent by default. Escalate to at most 1 sub-agent only on large cross-domain work (read-only specialist by default; disjoint co-editor only with zero file overlap).
-8. **Never cut essentials** — Preserve trust-boundary validation, data-loss guards, security, and accessibility. Test new non-trivial logic and close with a 1-line note of skipped checks or real risks.
+1. **Think first** — Turn vague asks into concrete done checks; `state assumptions`; ask 1–2 questions only on real forks.
+2. **Slice-only, no re-scan** — Skip `.orces/map.md` when `< 15` src files or targets are clear; never guess unverified paths; forbid broad `ls`/`find`/`grep` on mapped areas unless `/orces rebuild`.
+3. **Reuse first** — `delete > add`; repo helper → native API → installed dep → minimal new code; `no speculative abstractions`. Extract 1 local helper when repeating the same block 3+ times.
+4. **Fix root owner** — Patch shared core/repo code once, not callers. Keep guards and validation intact on moves or merges.
+5. **Brief fidelity, lean craft** — Trim I/O, repeated context, and chatter—never pick the easiest default blindly. Match exact brief constraints/feel; `no unrelated refactors or formatting churn`.
+6. **Batch aggressively** — Group independent reads in one turn and independent edits in one turn.
+7. **Solo first** — Default 1 agent; max **1 sub-agent** only for `L` (no recursion). Confirm destructive or breaking API changes first.
+8. **Never cut essentials** — Keep boundary validation, data-loss guards, security, and accessibility. Test new non-trivial logic, `fix failures before reporting done`, and mark tradeoffs with `` `shortcut:` <limit, upgrade> ``.
+
+Before editing on `M`/`L`, check root owner, `callers/config/exports`, and the simpler option silently. Work silently with **no status narration, no filler, and max 1 line per section** in the final report (`**Changed**`, `**Verification**`, optional `**Map Sync**`, plus 1 risk/skipped line).
 
 ---
 
 ## Benchmarks
 
-In internal isolated benchmarks (synthetic Node.js backends and plain HTML/CSS/JS prototypes, identical model and starter files, compared against lightweight coding-guideline baselines):
+<p align="center">
+  <img src="assets/token-comparison.svg" alt="Prompt footprint comparison: Baseline A ~646, Baseline B ~887, orces v2.0 ~995, Combined A+B ~1,533" width="100%" />
+</p>
 
 | Metric | Result |
 |---|---|
-| **Prompt footprint (`SKILL.md`)** | **33 lines (~995 est. tokens)** — ~34% lighter than combining two similar coding-discipline skills (~1,500 est. tokens) |
-| **File-read selectivity (39–52 file repos)** | Read **23%–36%** of files vs up to **85%–100%** for baselines |
-| **Large multi-domain speed & context** | Up to **28s** / **6 turns** and **~27% lower context** on 52-file tasks |
-| **Small backend vs combined (A + B)** | Lower context (`138.9k` vs `141.6k`), **−7.2% output tokens**, fewer tool calls (`5` vs `6`), `PASS` |
-| **Correctness & tool efficiency** | **100% pass rate** across small, trapped backend, and multi-view UI runs |
-
-Prompt footprint comparison (`chars / 4` estimation):
+| **Prompt footprint (`SKILL.md`)** | **33 lines · 3,981 chars · ~995 est. tokens** (`~34%` lighter than combining A + B) |
+| **File-read selectivity (39–52 file repos)** | **23%–36%** of files read vs **85%–100%** for baselines |
+| **Large multi-domain speed & context** | Up to **28s / 6 turns** and **~27% lower context** on 52-file tasks |
+| **Small backend vs combined (A + B)** | **138.9k vs 141.6k** context · **−7.2%** output tokens · **5 vs 6** tool calls |
+| **Correctness** | **100% pass rate** across small, trapped backend, and multi-view UI runs |
 
 | Skill | Lines | Characters | Est. Tokens (`chars / 4`) |
 |---|---:|---:|---:|
@@ -73,61 +66,21 @@ Prompt footprint comparison (`chars / 4` estimation):
 | Baseline B (workflow guideline) | 52 | 3,548 | ~887 |
 | Combined (Baseline A + B) | 119 | 6,133 | ~1,533 |
 
-Across our internal tests, **`orces` consistently outperformed both baselines on large multi-domain tasks**—reading fewer files and keeping prompt overhead lower than combining them—while matching them on small edits.
-
-*Current results were tested on repos up to 52 files; real 200+ file production repo testing for byte-stable `.orces/map.md` and 1 sub-agent escalation is still pending field validation.*
-
-*Exact savings vary by model, host runtime, and repository size; full on-demand docs (`references/full-protocol.md`, `references/map-template.md`) are never loaded on small or direct tasks.*
+*Internal isolated benchmarks ran on synthetic repositories up to 52 files using the same model and starter files. Exact savings vary by model, host runtime, and caching; real 200+ file production testing for byte-stable `.orces/map.md` and 1 sub-agent escalation is still pending field validation.*
 
 ---
 
 ## Installation
 
-Clone this repository once, then copy `SKILL.md` and `references/` into your tool's skill directory:
-
 ```bash
 git clone https://github.com/heliosparta18/orces-rules.git
+./scripts/install.sh antigravity        # macOS / Linux
+.\scripts\install.ps1 -Target cursor    # Windows PowerShell
 ```
 
-### Antigravity IDE
-- **macOS / Linux:** `~/.gemini/config/skills/orces/`
-- **Windows (PowerShell):** `$env:USERPROFILE\.gemini\config\skills\orces\`
+Supports **Antigravity IDE**, **Claude Code**, **OpenCode**, **Cursor**, **Windsurf**, **Cline**, universal **`AGENTS.md` / `.agents/`**, and web chat uploads. See **[`INSTALL.md`](INSTALL.md)** for full per-tool setup.
 
-```bash
-mkdir -p ~/.gemini/config/skills/orces
-cp -r orces-rules/SKILL.md orces-rules/references ~/.gemini/config/skills/orces/
-```
-
-### Claude Code
-- **Personal (all projects):** `~/.claude/skills/orces/`
-- **Project-local:** `.claude/skills/orces/`
-
-```bash
-mkdir -p ~/.claude/skills/orces
-cp -r orces-rules/SKILL.md orces-rules/references ~/.claude/skills/orces/
-```
-
-### OpenCode
-- **Global:** `~/.config/opencode/skills/orces/`
-- **Project-local:** `.opencode/skills/orces/`
-
-```bash
-mkdir -p ~/.config/opencode/skills/orces
-cp -r orces-rules/SKILL.md orces-rules/references ~/.config/opencode/skills/orces/
-```
-
-### Cursor
-Copy `SKILL.md` as a project rule and keep `references/` nearby so on-demand map and escalation docs are available:
-
-```bash
-mkdir -p .cursor/rules
-cp orces-rules/SKILL.md .cursor/rules/orces.mdc
-cp -r orces-rules/references .cursor/rules/references
-```
-
-*(A single-file copy of `SKILL.md` alone still covers `S`/`M` tasks, core principles, and the inline map fallback.)*
-
-> Tip: Add `.orces/` to your project's `.gitignore` so local project maps stay out of version control.
+> Add `.orces/` to your project's `.gitignore` so local maps stay out of version control.
 
 ---
 
@@ -140,12 +93,12 @@ cp -r orces-rules/references .cursor/rules/references
 /orces rebuild
 ```
 
-| Situation | Use `/orces`? | Behavior |
+| Task | Use | Behavior |
 |---|---|---|
-| Single-line typo or known 1-file edit | Optional (`S`) | Direct edit, skips map and full protocol |
-| Multi-file bug or refactor (`< 15` src files) | Yes (`M`) | Solo direct mode (skips map read/sync) |
-| Large repo (`≥ 15` src files, unclear location) | Yes (`M` / `L`) | Reads only relevant `.orces/map.md` section; max 1 sub-agent if `L` |
-| Major branch switch or pull | `/orces rebuild` | Re-indexes `.orces/map.md` cleanly |
+| Clear 1–2 file edit in 1 domain | `/orces` (`S`) | Direct surgical edit, skips map & formal planning |
+| Multi-file task (`< 15` src files) | `/orces` (`M`) | Solo direct mode, no map read/sync |
+| Large repo (`≥ 15` src files, unclear path) | `/orces` (`M`/`L`) | Slice-only `.orces/map.md`; max 1 sub-agent if `L` |
+| Major branch switch or merge | `/orces rebuild` | Rebuilds byte-stable `.orces/map.md` |
 
 ---
 
@@ -153,21 +106,52 @@ cp -r orces-rules/references .cursor/rules/references
 
 ```text
 orces-rules/
-├── SKILL.md                         # Lean 33-line core protocol & S/M/L router
-├── references/
-│   ├── full-protocol.md             # On-demand Phase 0–6 & max-1 sub-agent contract
-│   └── map-template.md              # Compact .orces/map.md template & Do-Not-Touch rules
+├── .agents/skills/orces/SKILL.md    # Universal skill pointer
+├── .claude-plugin/plugin.json       # Claude Code plugin manifest
+├── .clinerules/orces.md             # Thin Cline rule pointer
+├── .cursor/rules/orces.mdc          # Thin Cursor rule pointer
+├── .github/
+│   ├── ISSUE_TEMPLATE/bug_report.md # Bug report template
+│   ├── PULL_REQUEST_TEMPLATE.md     # PR checklist
+│   └── workflows/check.yml          # CI check (budget, links, hygiene)
+├── .opencode/skills/orces/SKILL.md  # Thin OpenCode skill pointer
+├── .windsurf/rules/orces.md         # Thin Windsurf rule pointer
+├── assets/
+│   ├── logo.png                     # Monochrome conductor emblem
+│   ├── routing-flow.svg             # S/M/L routing diagram
+│   ├── token-comparison.svg         # Prompt footprint chart
+│   └── before-after.svg             # Workflow contrast visual
+├── benchmarks/
+│   ├── README.md                    # Benchmark methodology, tables & limits
+│   └── results.json                 # Machine-readable benchmark summary
 ├── examples/
-│   ├── 01-targeted-bugfix.md        # Single-agent bugfix flow
-│   └── 02-large-module-refactor.md  # Cross-module refactor with max-1 sub-agent
-├── README.md
+│   ├── 01-targeted-bugfix.md        # Single-agent bugfix walkthrough
+│   └── 02-large-module-refactor.md  # Cross-module refactor with 1 sub-agent
+├── references/
+│   ├── full-protocol.md             # On-demand indexing & max-1 sub-agent contract
+│   ├── map-template.md              # Deterministic byte-stable .orces/map.md template
+│   ├── minecraft-fabric.md          # Optional on-demand Minecraft Fabric notes
+│   └── flutter.md                   # Optional on-demand Flutter notes
+├── scripts/
+│   ├── check.mjs                    # Size, links, adapters & leakage checker
+│   ├── install.ps1                  # PowerShell installer (Windows)
+│   ├── install.sh                   # POSIX installer (macOS / Linux)
+│   └── sync-adapters.mjs            # Generates thin adapters from SKILL.md
+├── tests/
+│   └── scenarios.md                 # 3 manual behavior smoke-test scenarios
+├── AGENTS.md                        # Universal agent pointer
+├── CHANGELOG.md
+├── CONTRIBUTING.md
+├── INSTALL.md                       # Full per-tool installation guide
 ├── LICENSE                          # MIT
+├── README.md
+├── SKILL.md                         # Lean 33-line core protocol (single source of truth)
 └── .gitignore
 ```
 
 ## Compatibility
 
-`orces` is pure markdown and fully standalone—no extra skills, CLIs, MCP servers, or plugins are required.
+Pure Markdown and fully standalone — no CLIs, MCP servers, plugins, or API keys required.
 
 ## License
 

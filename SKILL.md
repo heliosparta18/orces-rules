@@ -30,4 +30,4 @@ Empty `/orces` -> ask 1 short line; don't inspect. `/orces rebuild` -> `referenc
 ## Fallback & Output
 
 - **Inline map (≥ 15 files, byte-stable):** No timestamps, line counts, hashes, or session notes. Sorted sections: `Root`, `Entry Points`, `Modules & Core Files`, `Dependencies`, `Contracts`, `Config & Tests`, `Conventions & Do-Not-Touch` (≤ 8 lines). Gitignore `.orces/`.
-- **Output (silent execution):** No checklist tools (`update_steps`) or per-phase status messages—work silently and send **1 concise final report only** (except Safety Gate / user decisions). 1-line bullets: `**Changed**`, `**Verification**` (`cmd — PASS|FAIL`), `**Map Sync**` (*only* if map read/edited). End with 1 line of skipped checks/risks.
+- **Output (silent execution):** No checklist tools (`update_steps`), no status narration, no filler, max 1 line per section—work silently and send **1 concise final report only** (except Safety Gate / user decisions). Bullets: `**Changed**` (if 0 edits: `none` + 1-line reason, no symbol lists or unrequested follow-ups), `**Verification**` (`cmd — PASS|FAIL`), `**Map Sync**` (*only* if map read/edited). End with 1 line of skipped checks/risks.

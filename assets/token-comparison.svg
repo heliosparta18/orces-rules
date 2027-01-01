@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 280" width="100%" role="img" aria-label="Estimated prompt token comparison">
+  <style>
+    .bg { fill: #0d0d0d; stroke: #2b2b2b; stroke-width: 1; }
+    .t-label { fill: #8f8f86; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 10.5px; letter-spacing: 0.08em; }
+    .t-name { fill: #d8d8ce; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13px; font-weight: 500; }
+    .t-name-hi { fill: #f5f5f0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 13.5px; font-weight: 700; }
+    .t-val { fill: #b8b8ae; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12.5px; }
+    .t-val-hi { fill: #f5f5f0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 12.5px; font-weight: 700; }
+    .track { fill: #1c1c1c; }
+    .grid { stroke: #222222; stroke-width: 1; }
+  </style>
+
+  <rect class="bg" x="0.5" y="0.5" width="879" height="279" rx="14"/>
+  <text class="t-label" x="28" y="32">PROMPT FOOTPRINT — EST. TOKENS (CHARS / 4)</text>
+
+  <!-- Highlight pill -->
+  <rect x="616" y="16" width="236" height="26" rx="13" fill="#1e1e1c" stroke="#4a4a45"/>
+  <text x="734" y="33" text-anchor="middle" fill="#f5f5f0" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="11" font-weight="600">~34% lighter than A + B</text>
+
+  <!-- Gridlines (chart x=240..760, max=1600 tok => 0.325 px/tok) -->
+  <line class="grid" x1="240" y1="60" x2="240" y2="232"/>
+  <line class="grid" x1="402.5" y1="60" x2="402.5" y2="232"/>
+  <line class="grid" x1="565" y1="60" x2="565" y2="232"/>
+  <line class="grid" x1="727.5" y1="60" x2="727.5" y2="232"/>
+  <text class="t-label" x="240" y="252" text-anchor="middle">0</text>
+  <text class="t-label" x="402.5" y="252" text-anchor="middle">500</text>
+  <text class="t-label" x="565" y="252" text-anchor="middle">1,000</text>
+  <text class="t-label" x="727.5" y="252" text-anchor="middle">1,500</text>
+
+  <!-- Row 1: Baseline A (~646) -->
+  <text class="t-name" x="224" y="87" text-anchor="end">Baseline A (67 lines)</text>
+  <rect class="track" x="240" y="70" width="520" height="26" rx="6"/>
+  <rect x="240" y="70" width="210" height="26" rx="6" fill="#4f4f4a"/>
+  <text class="t-val" x="774" y="88">~646 tok</text>
+
+  <!-- Row 2: Baseline B (~887) -->
+  <text class="t-name" x="224" y="130" text-anchor="end">Baseline B (52 lines)</text>
+  <rect class="track" x="240" y="113" width="520" height="26" rx="6"/>
+  <rect x="240" y="113" width="288" height="26" rx="6" fill="#63635d"/>
+  <text class="t-val" x="774" y="131">~887 tok</text>
+
+  <!-- Row 3: orces v2.0 (~995) -->
+  <text class="t-name-hi" x="224" y="173" text-anchor="end">orces v2.0 (33 lines)</text>
+  <rect class="track" x="240" y="156" width="520" height="26" rx="6"/>
+  <rect x="240" y="156" width="323" height="26" rx="6" fill="#f5f5f0"/>
+  <text class="t-val-hi" x="774" y="174">~995 tok</text>
+
+  <!-- Row 4: Combined A + B (~1,533) -->
+  <text class="t-name" x="224" y="216" text-anchor="end">Combined A + B (119 lines)</text>
+  <rect class="track" x="240" y="199" width="520" height="26" rx="6"/>
+  <rect x="240" y="199" width="498" height="26" rx="6" fill="#3a3a36" stroke="#66665f" stroke-dasharray="4 3"/>
+  <text class="t-val" x="774" y="217">~1,533 tok</text>
+</svg>

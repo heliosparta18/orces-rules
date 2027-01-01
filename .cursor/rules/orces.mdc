@@ -1,0 +1,7 @@
+---
+description: Solo-first, token-efficient engineering skill scaling by task size (S/M/L). Root-cause decisions, reuse-first simplicity, batched I/O, slice-only map lookup, and max-1 sub-agent escalation.
+globs:
+alwaysApply: false
+---
+
+When the user invokes `/orces` (or `/orces rebuild`), read and strictly follow `SKILL.md` at the repository root. Load files under `references/` only when explicitly triggered by `SKILL.md` or the matching stack (`minecraft-fabric.md`, `flutter.md`).
