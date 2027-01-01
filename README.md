@@ -1,5 +1,5 @@
 <div align="center">
-  <img src="assets/logo.png" width="120" alt="orces logo" />
+  <img src="./assets/logo.png" width="120" alt="orces logo" />
   <h1>orces</h1>
   <p><strong>Solo-first, token-efficient engineering skill for AI coding agents — triggered via <code>/orces</code>.</strong></p>
   <p>
@@ -11,7 +11,7 @@
 </div>
 
 <p align="center">
-  <img src="assets/before-after.svg" alt="Workflow contrast: without vs with /orces" width="100%" />
+  <img src="./assets/before-after.svg" alt="Workflow contrast: without vs with /orces" width="100%" />
 </p>
 
 Most agent sessions don't fail from weak reasoning—they burn budget on repeated scans, split turns, widened diffs, and progress chatter. **`orces`** directs the whole workflow in **one 33-line `SKILL.md` (~995 est. tokens)**: disciplined like a small engineering team, executed solo by default, and quiet until verification passes.
@@ -21,7 +21,7 @@ Most agent sessions don't fail from weak reasoning—they burn budget on repeate
 ## How It Works
 
 <p align="center">
-  <img src="assets/routing-flow.svg" alt="orces S/M/L routing flow" width="100%" />
+  <img src="./assets/routing-flow.svg" alt="orces S/M/L routing flow" width="100%" />
 </p>
 
 - **`S` / Fast-path:** Clear 1–2 file task in 1 domain — skip planning and maps, edit directly, verify, report in 1–2 lines.
@@ -45,10 +45,34 @@ Before editing on `M`/`L`, check root owner, `callers/config/exports`, and the s
 
 ---
 
+## What It Looks Like
+
+```text
+> /orces fix expired refresh tokens returning 500 instead of 401
+```
+
+```markdown
+**Changed**
+- `src/auth/service.ts` — catch `TokenExpiredError` in `refreshSession` and return `401`
+
+**Verification**
+- `npm test -- tests/auth/service.test.ts` — PASS (6/6)
+
+Skipped: full suite (single-module fix); no contract or schema changes.
+```
+
+---
+
 ## Benchmarks
 
 <p align="center">
-  <img src="assets/token-comparison.svg" alt="Prompt footprint comparison: Baseline A ~646, Baseline B ~887, orces v2.0 ~995, Combined A+B ~1,533" width="100%" />
+  <img src="./assets/token-comparison.svg" alt="Prompt footprint comparison: Baseline A ~646, Baseline B ~887, orces v2.0 ~995, Combined A+B ~1,533" width="100%" />
+</p>
+
+<br />
+
+<p align="center">
+  <img src="./assets/file-read-selectivity.svg" alt="File-read selectivity on 39–52 file repos: orces 23%–36% vs baselines 85%–100%" width="100%" />
 </p>
 
 | Metric | Result |
@@ -117,10 +141,11 @@ orces-rules/
 ├── .opencode/skills/orces/SKILL.md  # Thin OpenCode skill pointer
 ├── .windsurf/rules/orces.md         # Thin Windsurf rule pointer
 ├── assets/
+│   ├── before-after.svg             # Workflow contrast visual
+│   ├── file-read-selectivity.svg    # 39–52 file-read selectivity chart
 │   ├── logo.png                     # Monochrome conductor emblem
 │   ├── routing-flow.svg             # S/M/L routing diagram
-│   ├── token-comparison.svg         # Prompt footprint chart
-│   └── before-after.svg             # Workflow contrast visual
+│   └── token-comparison.svg         # Prompt footprint chart
 ├── benchmarks/
 │   ├── README.md                    # Benchmark methodology, tables & limits
 │   └── results.json                 # Machine-readable benchmark summary
