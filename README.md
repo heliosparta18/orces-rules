@@ -3,11 +3,11 @@
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)
 ![Format: Markdown](https://img.shields.io/badge/format-pure%20markdown-lightgrey.svg)
 ![Trigger: /orces](https://img.shields.io/badge/trigger-%2Forces-black.svg)
-![Prompt Size: 33 lines](https://img.shields.io/badge/SKILL.md-33%20lines%20%C2%B7%20~803%20tok-success.svg)
+![Prompt Size: 33 lines](https://img.shields.io/badge/SKILL.md-33%20lines%20%C2%B7%20~995%20tok-success.svg)
 
 A solo-first, token-efficient engineering skill for AI coding agents, triggered via **`/orces`**.
 
-`orces` combines root-cause precision, explicit assumption checking, reuse-first simplicity, aggressive turn batching, and optional map-first navigation in a single **33-line `SKILL.md` (~803 est. tokens)** — ~48% lighter than combining two reference guideline skills (~1,533 est. tokens) and ~84 est. tokens lighter than the larger single baseline (`Baseline B`). It trims wasted **reads, turns, and chatter** without degrading your model's reasoning depth.
+`orces` combines root-cause precision, explicit assumption checking, reuse-first simplicity, aggressive turn batching, and optional map-first navigation in a single **33-line `SKILL.md` (~995 est. tokens)** — ~34% lighter than combining two similar coding-discipline skills (~1,500 est. tokens). It trims wasted **reads, turns, and chatter** without degrading your model's reasoning depth.
 
 ---
 
@@ -58,7 +58,7 @@ In internal isolated benchmarks (synthetic Node.js backends and plain HTML/CSS/J
 
 | Metric | Result |
 |---|---|
-| **Prompt footprint (`SKILL.md`)** | **33 lines (~803 est. tokens)** — ~48% lighter than combining two reference guideline skills (~1,533 est. tokens), and ~84 est. tokens lighter than `Baseline B` |
+| **Prompt footprint (`SKILL.md`)** | **33 lines (~995 est. tokens)** — ~34% lighter than combining two similar coding-discipline skills (~1,500 est. tokens) |
 | **File-read selectivity (39–52 file repos)** | Read **23%–36%** of files vs up to **85%–100%** for baselines |
 | **Large multi-domain speed & context** | Up to **28s** / **6 turns** and **~27% lower context** on 52-file tasks |
 | **Small backend vs combined (A + B)** | Lower context (`138.9k` vs `141.6k`), **−7.2% output tokens**, fewer tool calls (`5` vs `6`), `PASS` |
@@ -69,7 +69,7 @@ Prompt footprint comparison (`chars / 4` estimation):
 | Skill | Lines | Characters | Est. Tokens (`chars / 4`) |
 |---|---:|---:|---:|
 | Baseline A (lightweight guideline) | 67 | 2,585 | ~646 |
-| **`orces` (`ac7cea9`)** | **33** | **3,212** | **~803** |
+| **`orces` (`v2.0`)** | **33** | **3,981** | **~995** |
 | Baseline B (workflow guideline) | 52 | 3,548 | ~887 |
 | Combined (Baseline A + B) | 119 | 6,133 | ~1,533 |
 
