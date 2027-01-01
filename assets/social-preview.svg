@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640" role="img" aria-label="orces social preview banner">
+  <defs>
+    <style>
+      .bg { fill: #0d0d0d; }
+      .frame { fill: none; stroke: #262623; stroke-width: 2; }
+      .arc { fill: none; stroke: #232320; stroke-width: 2.5; }
+      .arc-light { fill: none; stroke: #3a3a35; stroke-width: 2; }
+      .eyebrow { fill: #8f8f86; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 16px; letter-spacing: 0.14em; }
+      .title { fill: #f5f5f0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 112px; font-weight: 800; letter-spacing: -0.04em; }
+      .tag { fill: #c4c4ba; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif; font-size: 30px; font-weight: 400; }
+      .pill { fill: #171715; stroke: #3d3d38; stroke-width: 1.5; }
+      .pill-hi { fill: #f5f5f0; }
+      .pill-t { fill: #e8e8e0; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 20px; font-weight: 600; }
+      .pill-t-hi { fill: #0d0d0d; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 20px; font-weight: 700; }
+      .foot { fill: #6e6e67; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; font-size: 16px; }
+    </style>
+  </defs>
+
+  <rect class="bg" width="1280" height="640"/>
+  <rect class="frame" x="28" y="28" width="1224" height="584" rx="22"/>
+
+  <!-- Subtle conductor arc motif on right -->
+  <circle class="arc" cx="1010" cy="320" r="210"/>
+  <circle class="arc-light" cx="1010" cy="320" r="150"/>
+  <line x1="910" y1="425" x2="1120" y2="205" stroke="#f5f5f0" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="910" cy="425" r="9" fill="#f5f5f0"/>
+  <path d="M 960 445 Q 1020 390 1090 430" fill="none" stroke="#8f8f86" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M 930 220 Q 1015 170 1110 215" fill="none" stroke="#4a4a44" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Main content -->
+  <text class="eyebrow" x="96" y="148">OPEN-SOURCE AI CODING SKILL</text>
+  <text class="title" x="92" y="276">orces</text>
+  <text class="tag" x="96" y="340">Solo-first, token-efficient coding skill</text>
+  <text class="tag" x="96" y="382">for AI agents.</text>
+
+  <!-- Stat pills -->
+  <rect class="pill-hi" x="96" y="446" width="136" height="48" rx="24"/>
+  <text class="pill-t-hi" x="164" y="477" text-anchor="middle">/orces</text>
+
+  <rect class="pill" x="248" y="446" width="160" height="48" rx="24"/>
+  <text class="pill-t" x="328" y="477" text-anchor="middle">33 lines</text>
+
+  <rect class="pill" x="424" y="446" width="214" height="48" rx="24"/>
+  <text class="pill-t" x="531" y="477" text-anchor="middle">~995 est. tok</text>
+
+  <text class="foot" x="96" y="564">github.com/heliosparta18/orces-rules · MIT License · Pure Markdown</text>
+</svg>

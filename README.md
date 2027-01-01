@@ -3,6 +3,7 @@
   <h1>orces</h1>
   <p><strong>Solo-first, token-efficient engineering skill for AI coding agents — triggered via <code>/orces</code>.</strong></p>
   <p>
+    <a href="https://github.com/heliosparta18/orces-rules/actions/workflows/check.yml"><img src="https://github.com/heliosparta18/orces-rules/actions/workflows/check.yml/badge.svg" alt="CI Check" /></a>
     <img src="https://img.shields.io/badge/license-MIT-0d0d0d.svg" alt="MIT License" />
     <img src="https://img.shields.io/badge/format-pure%20markdown-2b2b2b.svg" alt="Pure Markdown" />
     <img src="https://img.shields.io/badge/trigger-%2Forces-0d0d0d.svg" alt="Trigger /orces" />
@@ -145,6 +146,7 @@ orces-rules/
 │   ├── file-read-selectivity.svg    # 39–52 file-read selectivity chart
 │   ├── logo.png                     # Monochrome conductor emblem
 │   ├── routing-flow.svg             # S/M/L routing diagram
+│   ├── social-preview.svg           # 1280×640 GitHub social preview
 │   └── token-comparison.svg         # Prompt footprint chart
 ├── benchmarks/
 │   ├── README.md                    # Benchmark methodology, tables & limits
@@ -170,6 +172,8 @@ orces-rules/
 ├── INSTALL.md                       # Full per-tool installation guide
 ├── LICENSE                          # MIT
 ├── README.md
+├── RELEASE_NOTES.md                 # Draft GitHub Release notes for v2.0.0
+├── SECURITY.md                      # Security & privacy policy
 ├── SKILL.md                         # Lean 33-line core protocol (single source of truth)
 └── .gitignore
 ```
